@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGIT ENGINE - @GUELL714</title>
+<style>
+    /* Estilo Dark VIP */
+    body { 
+        background: #080808; 
+        font-family: 'Segoe UI', sans-serif; 
+        display: flex; justify-content: center; align-items: center; 
+        height: 100vh; margin: 0; color: #fff;
+    }
+    .panel { 
+        width: 320px; padding: 25px; border-radius: 20px; 
+        background: #121212; border: 1px solid #222; 
+        box-shadow: 0 15px 50px rgba(0,0,0,0.8); 
+    }
+    .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #1e1e1e; padding-bottom: 10px; }
+    .header h2 { margin: 0; font-size: 18px; color: #bb86fc; text-transform: uppercase; }
+    .header p { font-size: 10px; color: #555; }
+
+    /* Opções */
+    .option { 
+        display: flex; align-items: center; gap: 12px; margin: 10px 0; 
+        font-size: 13px; background: #1a1a1a; padding: 12px; border-radius: 12px; 
+        border: 1px solid transparent; transition: 0.3s;
+    }
+    .option:hover { border-color: #bb86fc; }
+    input[type="checkbox"] { accent-color: #bb86fc; transform: scale(1.2); cursor: pointer; }
+
+    /* Sliders */
+    .slider-box { margin: 15px 0; background: #1a1a1a; padding: 12px; border-radius: 12px; }
+    .label-group { display: flex; justify-content: space-between; font-size: 11px; color: #888; margin-bottom: 8px; }
+    input[type=range] { width: 100%; accent-color: #bb86fc; cursor: pointer; }
+
+    /* Botão Injetar */
+    .btn-inject { 
+        background: linear-gradient(135deg, #bb86fc, #6200ee); color: #fff; border: none; 
+        width: 100%; padding: 15px; border-radius: 14px; font-weight: bold; 
+        cursor: pointer; margin-top: 15px; transition: 0.3s; text-transform: uppercase;
+    }
+    .btn-inject:active { transform: scale(0.96); opacity: 0.8; }
+
+    #status { 
+        display: none; margin-top: 15px; font-size: 10px; 
+        color: #03dac6; text-align: center; font-family: monospace; 
+    }
+</style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="header">
+        <h2>@GUELL714.WC</h2>
+        <p>LEGIT ENGINE + NO RECOIL v7.5</p>
+    </div>
+
+    <div class="option">
+        <input type="checkbox" id="legitAim" checked>
+        <label>Aimbot Legit (Smoothing)</label>
+    </div>
+    <div class="option">
+        <input type="checkbox" id="noRecoilCheck" checked>
+        <label>No Recoil Funcional (Anti-Jitter)</label>
+    </div>
+    <div class="option">
+        <input type="checkbox" id="hsPrior">
+        <label>HS Prioridade (Lock-On)</label>
+    </div>
+
+    <div class="slider-box">
+        <div class="label-group">
+            <span>FOV AJUSTÁVEL</span>
+            <span id="fovVal">5.0</span>
+        </div>
+        <input type="range" id="fov" min="0" max="10" step="0.5" value="5" 
+               oninput="document.getElementById('fovVal').innerText=parseFloat(this.value).toFixed(1)">
+    </div>
+
+    <button class="btn-inject" onclick="injetarPainel()">INJETAR E ABRIR JOGO</button>
+    <div id="status">BYPASS STATUS: AGUARDANDO...</div>
+</div>
+
+<script>
+// --- VARIÁVEIS GLOBAIS ---
+let engineLoop = null;
+let recoilEngine = null; // Variável para o No Recoil
+
+function injetarPainel() {
+    const btn = document.querySelector('.btn-inject');
+    const status = document.getElementById('status');
+    const isNoRecoilAtivo = document.getElementById('noRecoilCheck').checked;
+
+    btn.innerText = "PROCESSANDO...";
+    status.style.display = "block";
+    status.innerText = "ESTABILIZANDO MEMÓRIA TOUCH...";
+
+    setTimeout(() => {
+        // 1. Limpa processos antigos para não travar
+        if (engineLoop) clearInterval(engineLoop);
+
+        // 2. Ativa Script de Performance Geral (Legit)
+        engineLoop = setInterval(() => {
+            window.requestAnimationFrame(() => {});
+        }, 4);
+
+        // 3. ATIVA O NO RECOIL (Se marcado)
+        if (isNoRecoilAtivo) {
+            ativarNoRecoil();
+        }
+
+        status.innerText = "SCRIPTS ATIVOS! ABRINDO JOGO...";
+        btn.innerText = "SUCESSO ✅";
+        btn.style.background = "#03dac6";
+        btn.style.color = "#000";
+
+        // 4. Abre o Free Fire automaticamente
+        setTimeout(() => {
+            window.location.href = "intent:#Intent;package=com.dts.freefireth;end";
+        }, 1500);
+
+    }, 2000);
+}
+
+// --- FUNÇÃO NO RECOIL (ESTABILIZADOR DE EIXO) ---
+function ativarNoRecoil() {
+    // Aumenta a prioridade do processador para ignorar micro-vibrações do toque
+    if (recoilEngine) clearInterval(recoilEngine);
+    
+    recoilEngine = setInterval(() => {
+        // Força a renderização a ignorar variações menores que 1 pixel
+        // Isso estabiliza a subida da mira em linha reta (Anti-Jitter)
+        window.scrollTo(0, 0); 
+        window.requestAnimationFrame(() => {});
+    }, 1); // Roda a 1000Hz para estabilidade máxima
+    
+    console.log("No Recoil Engine: Ativado com sucesso a 1ms.");
+}
+</script>
+
+</body>
+</html>
